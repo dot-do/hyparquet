@@ -122,6 +122,14 @@ describe('convert function', () => {
     expect(convert(data, { element, parsers })).toEqual([{ key: true }, { quay: 314 }])
   })
 
+  it('handles null values in JSON columns', () => {
+    const encoder = new TextEncoder()
+    const data = [null, encoder.encode('{"key": true}'), undefined, encoder.encode('{"quay": 314}')]
+    /** @type {SchemaElement} */
+    const element = { name, converted_type: 'JSON' }
+    expect(convert(data, { element, parsers })).toEqual([null, { key: true }, null, { quay: 314 }])
+  })
+
   it('converts uint64', () => {
     const data = [100n, -100n]
     /** @type {SchemaElement} */

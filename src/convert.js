@@ -100,7 +100,7 @@ export function convert(data, columnDecoder) {
   }
   if (ctype === 'JSON') {
     const decoder = new TextDecoder()
-    return data.map(v => JSON.parse(decoder.decode(v)))
+    return data.map(v => v === null || v === undefined ? null : JSON.parse(decoder.decode(v)))
   }
   if (ctype === 'BSON') {
     throw new Error('parquet bson not supported')

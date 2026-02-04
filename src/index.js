@@ -70,4 +70,9 @@ export function parquetReadObjects(options) {
  * @typedef {import('../src/types.d.ts').MetadataOptions} MetadataOptions
  * @typedef {import('../src/types.d.ts').ParquetParsers} ParquetParsers
  * @typedef {import('../src/types.d.ts').VariantShredConfig} VariantShredConfig
+ * @typedef {import('../src/types.d.ts').EdgeInterpolationAlgorithm} EdgeInterpolationAlgorithm
+ * @typedef {import('../src/types.d.ts').Position} Position
+ * @typedef {import('../src/types.d.ts').BoundingBox} BoundingBox
+ * @typedef {import('../src/types.d.ts').GeospatialStatistics} GeospatialStatistics
+ * @typedef {import('../src/types.d.ts').Geometry} Geometry
  */

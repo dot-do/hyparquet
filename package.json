@@ -1,13 +1,13 @@
 {
-  "name": "hyparquet",
-  "version": "1.17.1",
-  "description": "Parquet file parser for JavaScript",
-  "author": "Hyperparam",
-  "homepage": "https://hyperparam.app",
+  "name": "@dotdo/hyparquet",
+  "version": "1.17.3",
+  "description": "Parquet file parser for JavaScript (dotdo fork)",
+  "author": "dotdo",
+  "homepage": "https://github.com/dot-do/hyparquet",
   "keywords": [
     "ai",
     "data",
-    "hyperparam",
+    "dotdo",
     "hyparquet",
     "ml",
     "parquet",
@@ -19,7 +19,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hyparam/hyparquet.git"
+    "url": "git+https://github.com/dot-do/hyparquet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dot-do/hyparquet/issues"
   },
   "files": [
     "src",

@@ -4,7 +4,7 @@ import { concat } from './utils.js'
 const columnChunkAggregation = 1 << 25 // 32mb
 
 /**
- * @import {AsyncBuffer, ByteRange, RowGroup, ColumnMetaData, GroupPlan, ParquetReadOptions, QueryPlan} from '../src/types.js'
+ * @import {AsyncBuffer, ByteRange, RowGroup, ColumnMetaData, GroupPlan, ParquetReadOptions, QueryPlan} from '../src/types.d.ts'
  */
 /**
  * Plan which byte ranges to read to satisfy a read request.

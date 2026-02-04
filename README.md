@@ -1,15 +1,15 @@
-# hyparquet
+# @dotdo/hyparquet
 
 ![hyparquet parakeet](hyparquet.jpg)
 
-[![npm](https://img.shields.io/npm/v/hyparquet)](https://www.npmjs.com/package/hyparquet)
-[![minzipped](https://img.shields.io/bundlephobia/minzip/hyparquet)](https://www.npmjs.com/package/hyparquet)
-[![workflow status](https://github.com/hyparam/hyparquet/actions/workflows/ci.yml/badge.svg)](https://github.com/hyparam/hyparquet/actions)
+[![npm](https://img.shields.io/npm/v/@dotdo/hyparquet)](https://www.npmjs.com/package/@dotdo/hyparquet)
+[![minzipped](https://img.shields.io/bundlephobia/minzip/@dotdo/hyparquet)](https://www.npmjs.com/package/@dotdo/hyparquet)
+[![workflow status](https://github.com/dot-do/hyparquet/actions/workflows/ci.yml/badge.svg)](https://github.com/dot-do/hyparquet/actions)
 [![mit license](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)
 ![coverage](https://img.shields.io/badge/Coverage-96-darkred)
-[![dependencies](https://img.shields.io/badge/Dependencies-0-blueviolet)](https://www.npmjs.com/package/hyparquet?activeTab=dependencies)
+[![dependencies](https://img.shields.io/badge/Dependencies-0-blueviolet)](https://www.npmjs.com/package/@dotdo/hyparquet?activeTab=dependencies)
 
-Dependency free since 2023!
+This is the dotdo fork of hyparquet. Dependency free since 2023!
 
 ## What is hyparquet?
 
@@ -80,7 +80,7 @@ Note: hyparquet is published as an ES module, so dynamic `import()` may be requi
 
 ## Parquet Writing
 
-To create parquet files from javascript, check out the [hyparquet-writer](https://github.com/hyparam/hyparquet-writer) package.
+To create parquet files from javascript, check out the [@dotdo/hyparquet-writer](https://github.com/dot-do/hyparquet-writer) package.
 
 ## Advanced Usage
 

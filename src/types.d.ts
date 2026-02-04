@@ -198,12 +198,32 @@ type LogicalIntType = {
   isSigned: boolean
 }
 
+type LogicalGeometryType = {
+  type: 'GEOMETRY'
+  crs?: string
+}
+
+type LogicalGeographyType = {
+  type: 'GEOGRAPHY'
+  crs?: string
+  algorithm?: EdgeInterpolationAlgorithm
+}
+
+export type EdgeInterpolationAlgorithm =
+  | 'SPHERICAL'
+  | 'VINCENTY'
+  | 'THOMAS'
+  | 'ANDOYER'
+  | 'KARNEY'
+
 export type LogicalType =
   { type: LogicalTypeSimple } |
   LogicalDecimalType |
   LogicalTimeType |
   LogicalTimestampType |
-  LogicalIntType
+  LogicalIntType |
+  LogicalGeometryType |
+  LogicalGeographyType
 
 type LogicalTypeSimple =
   'STRING' |
@@ -217,9 +237,7 @@ type LogicalTypeSimple =
   'BSON' |
   'UUID' |
   'FLOAT16' |
-  'VARIANT' |
-  'GEOMETRY' |
-  'GEOGRAPHY'
+  'VARIANT'
 
 export type LogicalTypeType = LogicalTypeSimple |
   'TIME' | // convertedType TIME_MILLIS or TIME_MICROS
@@ -265,6 +283,7 @@ export interface ColumnMetaData {
   bloom_filter_offset?: bigint
   bloom_filter_length?: number
   size_statistics?: SizeStatistics
+  geospatial_statistics?: GeospatialStatistics
 }
 
 type ColumnCryptoMetaData = Record<string, never>
@@ -466,3 +485,31 @@ export interface AsyncRowGroup {
   groupRows: number
   asyncColumns: AsyncColumn[]
 }
+
+// Geospatial types
+export type Position = number[]
+
+export interface BoundingBox {
+  xmin: number
+  xmax: number
+  ymin: number
+  ymax: number
+  zmin?: number
+  zmax?: number
+  mmin?: number
+  mmax?: number
+}
+
+export interface GeospatialStatistics {
+  bbox?: BoundingBox
+  geospatial_types: number[]
+}
+
+export type Geometry =
+  | { type: 'Point'; coordinates: Position }
+  | { type: 'LineString'; coordinates: Position[] }
+  | { type: 'Polygon'; coordinates: Position[][] }
+  | { type: 'MultiPoint'; coordinates: Position[] }
+  | { type: 'MultiLineString'; coordinates: Position[][] }
+  | { type: 'MultiPolygon'; coordinates: Position[][][] }
+  | { type: 'GeometryCollection'; geometries: Geometry[] }
